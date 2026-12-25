@@ -4,7 +4,7 @@
 # Designed to run inside the Dockerfile.train image on Akash Network. Reads
 # env vars set in the Dockerfile (override via `docker run -e`):
 #
-#   WANDB_API_KEY            wandb auth (else falls back to cells/_secrets.py)
+#   WANDB_API_KEY            wandb auth (required unless WANDB_MODE=disabled)
 #   HF_TOKEN                 huggingface_hub write token (required if PUSH_TO_HUB=true)
 #   DRIFTCALL_HF_REPO        e.g. "krrishchoudhary109/gemma-3n-e2b-driftcall-lora"
 #   DRIFTCALL_HARDWARE       "v100" | "h100" (default h100)
@@ -41,7 +41,7 @@ python3 -c "import torch; print(f'torch={torch.__version__} cuda={torch.cuda.is_
     | tee -a "$LOG_DIR/train.log"
 
 if [[ -z "${WANDB_API_KEY:-}" ]]; then
-    log "WANDB_API_KEY not set — init_wandb will fall back to cells/_secrets.py"
+    log "WANDB_API_KEY not set: export it, or set WANDB_MODE=disabled"
 fi
 
 if [[ "${DRIFTCALL_PUSH_TO_HUB:-true}" == "true" && -z "${HF_TOKEN:-}" ]]; then

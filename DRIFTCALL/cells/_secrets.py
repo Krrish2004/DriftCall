@@ -1,22 +1,13 @@
-"""DriftCall — hardcoded secrets for private-repo runs.
+"""DriftCall: Weights & Biases settings, read from the environment.
 
-This file contains credentials. Repository is private per user direction.
-Do NOT make this repository public without scrubbing this file from history:
-
-    git filter-repo --path cells/_secrets.py --invert-paths
-
-To rotate a key: replace the value below and the running training script
-will pick it up on next launch (init_wandb reads via os.environ first;
-this file is the fallback when env var is unset).
+Set ``WANDB_API_KEY`` in the shell before a training run. No key is stored here.
 """
 
 from __future__ import annotations
 
 import os
 
-# wandb.ai API key — pasted by user 2026-04-25.
-# Rotate at https://wandb.ai/authorize → Reset, then update below.
-WANDB_API_KEY: str = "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"
+WANDB_API_KEY: str = os.environ.get("WANDB_API_KEY", "")
 
 # Default project + mode — override via env if needed.
 WANDB_PROJECT: str = "driftcall"
@@ -25,13 +16,7 @@ WANDB_MODE: str = "online"
 
 
 def export_to_env() -> None:
-    """Push hardcoded values into ``os.environ`` if not already set.
-
-    Called by ``init_wandb()`` at the start of each training run. Env-var
-    overrides take priority — set ``WANDB_API_KEY=...`` in the shell to bypass
-    this file without editing it.
-    """
-    os.environ.setdefault("WANDB_API_KEY", WANDB_API_KEY)
+    """Set the W&B defaults in ``os.environ``. Values already set take priority."""
     os.environ.setdefault("WANDB_PROJECT", WANDB_PROJECT)
     if WANDB_ENTITY is not None:
         os.environ.setdefault("WANDB_ENTITY", WANDB_ENTITY)

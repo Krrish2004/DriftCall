@@ -396,7 +396,7 @@ def init_wandb(
 
     Override priority for credentials:
       1. ``os.environ`` values set by the caller (highest)
-      2. ``cells._secrets.export_to_env()`` hardcoded fallback
+      2. ``cells._secrets.export_to_env()`` project and mode defaults
       3. None — caller must set ``WANDB_MODE=disabled`` or run will fail
 
     Returns the active ``wandb.run`` object, or ``None`` when
