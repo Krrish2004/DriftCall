@@ -12,6 +12,11 @@ license: apache-2.0
 
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/banner-dark.webp">
+  <img alt="DriftCall: Teaching a small voice assistant to notice when an API changes mid-conversation." src=".github/images/banner-light.webp" width="100%">
+</picture>
+
 # DriftCall
 
 ### Teaching a 2B model to survive when APIs break mid-conversation

@@ -75,9 +75,7 @@ highest-to-lowest):
    export WANDB_ENTITY=<your-team>             # optional
    export WANDB_MODE=online                    # online | offline | disabled
    ```
-2. **`cells/_secrets.py` hardcoded fallback** — used when env vars are unset.
-   Edit the constant in that file to rotate the key (private repo).
-3. **None** — `init_wandb()` raises at run time if `WANDB_MODE != "disabled"`
+2. **None** — `init_wandb()` raises at run time if `WANDB_MODE != "disabled"`
    and no API key is reachable.
 
 Disable for local dev / CI:
